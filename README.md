@@ -2,8 +2,16 @@
 
 Typed libraries for map styles in Styled Layer Descriptor (SLD) 1.0.0 and 1.1.0, with Symbology Encoding (SE) 1.1.0: parsing, building, and what a style says about a feature. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts) and [wfs-ts](https://github.com/jjwtay/wfs-ts).
 
-There is only a [plan](PLAN.md) yet.
+| Package                             | What it is                                             |
+| ----------------------------------- | ------------------------------------------------------ |
+| [`@sld-ts/parser`](packages/parser) | Parses and builds both versions, with what servers add |
+| [`@sld-ts/sld100`](packages/sld100) | Types for SLD 1.0.0                                    |
+| [`@sld-ts/sld110`](packages/sld110) | Types for SLD 1.1.0 and SE 1.1.0                       |
+
+Nothing is published yet. The [plan](PLAN.md) has what comes next: how a feature is drawn, and legends.
+
+To turn a style into that of a map library, use [GeoStyler](https://github.com/geostyler/geostyler-sld-parser).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The XML Schemas in `schemas/` are of the Open Geospatial Consortium and keep their own terms.

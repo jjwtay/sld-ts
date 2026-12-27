@@ -1,6 +1,6 @@
 # Plan
 
-Typed SLD for TypeScript. Started from the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/ROADMAP.md) on December 27, 2026. The open decisions are at the end.
+Typed SLD for TypeScript. Started from the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/ROADMAP.md) on December 27, 2026. The decisions are at the end.
 
 ## Scope
 
@@ -35,7 +35,7 @@ Both are maintained. **GeoStyler is the better choice to turn a style into that 
 
 - **GeoStyler puts all rules in one list.** So the two passes that draw a road with a border become one, and styles of which only one is to be used are all drawn. It does not tell.
 - **The two that the trial did not read** have no namespace. They are tests of GeoServer.
-- **Size,** gzipped and with the library that parses XML: 36 kB for GeoStyler. The trial has 8 kB for 1.0.0 and 10 kB for 1.1.0, without that library, which the application chooses.
+- **Size,** gzipped and with the library that parses XML: 36 kB for GeoStyler. `@sld-ts/parser` has 29 kB, or 18 kB when it only reads, without that library, which the application chooses. So size is no reason to choose either.
 
 ## What was measured
 
@@ -54,7 +54,7 @@ The elements to add: `VendorOption`, `Transformation`, `Priority`, the `Graphic`
 - **Colors of rasters are common on servers.** One style of NOAA has 439,777 entries, 55 MB. The trial read it in 1.2 seconds.
 - **Some are empty:** 18 of the 72 from servers name a layer and have no rules.
 - **GeoServer has expressions in text,** as `${env('minimum', 0)}`, also where the standard has a number, such as the `quantity` of a `ColorMapEntry`. So such values are texts, and are read as numbers where they are used.
-- **The order of the elements in `Categorize` is lost,** which has to be put right by hand: values and thresholds alternate.
+- **The order of the elements in `Categorize` is lost,** since values and thresholds alternate. A change to the schema, which makes them one list, solves it.
 - **The version matters:** the same things have other names in 1.1.0, such as `SvgParameter` for `CssParameter`, and `Description` around `Title`.
 
 ## Packages
@@ -71,8 +71,9 @@ The npm scope is `@sld-ts`.
 
 ## Order
 
-1. **Documents, 0.1.0:** `sld100`, `sld110` and `parser`.
+1. **Documents, 0.1.0 (done):** `sld100`, `sld110` and `parser`.
    - Done when the styles of the sample that are valid are written back with all elements, and the examples of the OGC in the same order, including `Categorize`.
+   - Reached on December 27, 2026: all 11 examples of the OGC came back the same, and 168 of the 184 styles with all of their elements, among them all 72 from servers. Of the other 16, 15 are tests of GeoServer that are not valid, and one has titles in several languages (`Localized`), which GeoServer adds and which are left out with a report.
 2. **Features, 0.2.0:** `evaluate`. It takes a style, the properties of a feature and a scale, and gives lines, fills, marks and labels with colors and sizes. Both versions give the same.
    - Filters and arithmetic first, then the functions that the sample has. One that is not known is reported, and never guessed.
    - Done when the features of a layer of a server get the same colors as in its map image.
@@ -82,9 +83,10 @@ Each step is useful without the next one, so the work can stop after any of them
 
 ## Decisions
 
-Open, with what is suggested:
+Settled on December 27, 2026:
 
-- [ ] **Is it built, or is GeoStyler used?** Suggested: build milestone 1, which the trial shows to be small, and decide on `evaluate` after it. If the application only has to show WMS images, nothing here is needed.
-- [ ] **Is there one type for both versions?** Suggested: no, each document keeps the types of its version, and a field tells which. `evaluate` hides the difference.
-- [ ] **Is a GeoServer document without a `NamedLayer` read?** Suggested: no, it is left out with a report. Only tests have it.
-- [ ] **Which styles are fixtures?** Suggested: those that are written by hand. The code and tests of GeoServer have the GPL, its documentation has another license, and the styles of servers have terms of their own.
+- **It is built,** milestone 1 first. `evaluate` is decided on after it.
+- **Each document keeps the types of its version,** and `version` tells which. `evaluate` hides the difference.
+- **A GeoServer document without a `NamedLayer` is not read:** its style is left out with a report. Only tests have it.
+- **Fixtures are written by hand.** The code and tests of GeoServer have the GPL, its documentation has another license, and the styles of servers have terms of their own.
+- **Both names of the escape character are in both versions,** and functions are in `Geometry`, as GeoServer has them.

@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/sld100/tsconfig.build.json"
+    },
+    {
+      "path": "packages/sld110/tsconfig.build.json"
+    },
+    {
+      "path": "packages/parser/tsconfig.build.json"
+    }
+  ]
+}
