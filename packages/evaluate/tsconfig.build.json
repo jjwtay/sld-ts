@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    {
+      "path": "../sld100/tsconfig.build.json"
+    },
+    {
+      "path": "../sld110/tsconfig.build.json"
+    }
+  ]
+}

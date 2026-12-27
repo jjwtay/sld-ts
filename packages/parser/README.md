@@ -38,7 +38,7 @@ Not kept: the titles in other languages that GeoServer has (`Localized`), which 
 
 ## What does not fit
 
-It is left out, `onReport` is told, and the rest is read. **Use `onReport`:** a rule whose filter could not be read has an empty `Filter` or none, and would then be for every feature.
+It is left out, `onReport` is told, and the rest is read. **Use `onReport`:** a rule whose filter could not be read has an empty `Filter` or none, and would then be for every feature. [`@sld-ts/evaluate`](../evaluate) does not apply a rule with an empty one.
 
 | In the document                                              | What is read                       |
 | ------------------------------------------------------------ | ---------------------------------- |

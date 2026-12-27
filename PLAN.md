@@ -74,9 +74,10 @@ The npm scope is `@sld-ts`.
 1. **Documents, 0.1.0 (done):** `sld100`, `sld110` and `parser`.
    - Done when the styles of the sample that are valid are written back with all elements, and the examples of the OGC in the same order, including `Categorize`.
    - Reached on December 27, 2026: all 11 examples of the OGC came back the same, and 168 of the 184 styles with all of their elements, among them all 72 from servers. Of the other 16, 15 are tests of GeoServer that are not valid, and one has titles in several languages (`Localized`), which GeoServer adds and which are left out with a report.
-2. **Features, 0.2.0:** `evaluate`. It takes a style, the properties of a feature and a scale, and gives lines, fills, marks and labels with colors and sizes. Both versions give the same.
+2. **Features, 0.2.0 (done):** `evaluate`. It takes a style, the properties of a feature and a scale, and gives lines, fills, marks and labels with colors and sizes. Both versions give the same, but for the place of a label without an anchor, which the standards have differently.
    - Filters and arithmetic first, then the functions that the sample has. One that is not known is reported, and never guessed.
    - Done when the features of a layer of a server get the same colors as in its map image.
+   - Reached on December 27, 2026: features of three layers of two servers have the same colors as in the map images, among them 11 colors of the warnings of Germany, whose style has 63 rules. All styles of the sample are worked out; what is reported is a `Transformation`, a stroke that is filled with a symbol, and the function `language` without a value for it.
 3. **Legends, 0.3.0:** `legend`, and the color of a value of a raster.
 
 Each step is useful without the next one, so the work can stop after any of them. Nothing is released until all of the new libraries are done.
@@ -85,8 +86,9 @@ Each step is useful without the next one, so the work can stop after any of them
 
 Settled on December 27, 2026:
 
-- **It is built,** milestone 1 first. `evaluate` is decided on after it.
+- **It is built,** milestone 1 first. then `evaluate`.
 - **Each document keeps the types of its version,** and `version` tells which. `evaluate` hides the difference.
 - **A GeoServer document without a `NamedLayer` is not read:** its style is left out with a report. Only tests have it.
 - **Fixtures are written by hand.** The code and tests of GeoServer have the GPL, its documentation has another license, and the styles of servers have terms of their own.
 - **Both names of the escape character are in both versions,** and functions are in `Geometry`, as GeoServer has them.
+- **An unknown filter draws nothing,** and neither do the rules for the rest. Spatial filters are such ones, since no style of the sample has any.

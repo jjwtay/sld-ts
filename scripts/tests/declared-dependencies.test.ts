@@ -34,6 +34,7 @@ function importedPackages(dir: string): string[] {
 describe("the packages", () => {
   it("are found", () => {
     expect(packages.map(({ manifest }) => manifest.name)).toEqual([
+      "@sld-ts/evaluate",
       "@sld-ts/parser",
       "@sld-ts/sld100",
       "@sld-ts/sld110",

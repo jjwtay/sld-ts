@@ -1,0 +1,53 @@
+{
+  "name": "@sld-ts/evaluate",
+  "version": "0.0.0",
+  "description": "How a feature is drawn with a map style in Styled Layer Descriptor (SLD), as plain data for any map.",
+  "keywords": [
+    "geojson",
+    "geoserver",
+    "map",
+    "ogc",
+    "sld",
+    "style",
+    "styled-layer-descriptor",
+    "typescript"
+  ],
+  "bugs": "https://github.com/jjwtay/sld-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/sld-ts.git",
+    "directory": "packages/evaluate"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@sld-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@sld-ts/sld100": "0.0.0",
+    "@sld-ts/sld110": "0.0.0",
+    "@xmlez/adapter": ">=0.19.0 <1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

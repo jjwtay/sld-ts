@@ -1,6 +1,6 @@
 /**
- * Reads styles from public servers, and fails when something in them is not read, or is not the same after
- * writing it.
+ * Reads styles from public servers, and fails when something in them is not read, is not the same after
+ * writing it, or gives other colors for features than the map images of the server have.
  *
  * It is not a part of `npm run check`, so that a server being down never blocks a change. Run it with
  * `npm run check:live`, which builds the packages first.
@@ -10,6 +10,9 @@ import { isDeepStrictEqual } from "node:util";
 
 import { buildSld, parseSld } from "@sld-ts/parser";
 import { saxAdapter } from "@xmlez/adapter-sax";
+
+import { type ColorLayer, compareColors } from "./check-live/colors.ts";
+import { ask } from "./check-live/request.ts";
 
 type Version = "1.0.0" | "1.1.0";
 type Layer = readonly [server: string, layer: string, version: Version];
@@ -29,10 +32,8 @@ const LAYERS: readonly Layer[] = [
   ["https://demo.mapserver.org/cgi-bin/wms", "continents", "1.1.0"],
 ];
 
-const TIMEOUT_MS = 30_000;
-
 async function styleOf([server, layer, version]: Layer): Promise<string> {
-  const query = new URLSearchParams({
+  const answer = await ask(server, {
     service: "WMS",
     // MapServer gives SLD 1.1.0 only with this version of WMS.
     version: version === "1.1.0" ? "1.3.0" : "1.1.1",
@@ -40,15 +41,28 @@ async function styleOf([server, layer, version]: Layer): Promise<string> {
     layers: layer,
     sld_version: version,
   });
-  const response = await fetch(`${server}?${query}`, {
-    headers: { "user-agent": "sld-check" },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
-  }
-  return response.text();
+  return answer.toString("utf8");
 }
+
+/** What the features of EMODnet have that no later release replaces. */
+const LAST_RELEASE = ["date_end", "2099-12-30Z"] as const;
+
+/** Layers with features to compare with their map images. Their styles choose colors with many rules. */
+const COLOR_LAYERS: readonly ColorLayer[] = [
+  { server: "https://maps.dwd.de/geoserver/dwd", layer: "dwd:Warnungen_Gemeinden_vereinigt" },
+  {
+    server: "https://ows.emodnet-bathymetry.eu",
+    layer: "emodnet:quality_index",
+    area: [4, 53, 5, 54],
+    shown: LAST_RELEASE,
+  },
+  {
+    server: "https://ows.emodnet-bathymetry.eu",
+    layer: "emodnet:source_references",
+    area: [4, 53, 4.5, 53.5],
+    shown: LAST_RELEASE,
+  },
+];
 
 /** What is wrong with the style of `layer`. */
 async function problemsOf(layer: Layer): Promise<readonly string[]> {
@@ -68,14 +82,40 @@ async function problemsOf(layer: Layer): Promise<readonly string[]> {
   return problems;
 }
 
-const results = await Promise.all(
-  LAYERS.map(async (layer) => {
-    const problems = await problemsOf(layer).catch((error: unknown) => [String(error)]);
-    return { layer, problems };
-  }),
-);
-for (const { layer, problems } of results) {
-  console.log(`${problems.length === 0 ? "ok" : "FAILED"}: ${layer.join(" ")}`);
+async function checkStyle(layer: Layer) {
+  const problems = await problemsOf(layer).catch((error: unknown) => [String(error)]);
+  return { name: layer.join(" "), problems };
+}
+
+async function checkColors(target: ColorLayer) {
+  const { server, layer } = target;
+  try {
+    const { compared, colors, problems } = await compareColors(target);
+    // There can be no warnings at the moment, so that nothing is compared.
+    return { name: `${server} ${layer}, ${compared} points with ${colors} colors`, problems };
+  } catch (error) {
+    return { name: `${server} ${layer}`, problems: [String(error)] };
+  }
+}
+
+/** Compares the layers of one server, one after the other. */
+async function checkServer(targets: readonly ColorLayer[]) {
+  const results = [];
+  for (const target of targets) {
+    results.push(await checkColors(target));
+  }
+  return results;
+}
+
+const servers = [...new Set(COLOR_LAYERS.map(({ server }) => server))];
+const results = (
+  await Promise.all([
+    ...LAYERS.map(async (layer) => [await checkStyle(layer)]),
+    ...servers.map((server) => checkServer(COLOR_LAYERS.filter((each) => each.server === server))),
+  ])
+).flat();
+for (const { name, problems } of results) {
+  console.log(`${problems.length === 0 ? "ok" : "FAILED"}: ${name}`);
   for (const problem of problems.slice(0, 10)) {
     console.log(`  ${problem}`);
   }
