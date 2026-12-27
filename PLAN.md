@@ -81,7 +81,7 @@ The npm scope is `@sld-ts`.
 3. **Legends, 0.3.0 (done):** `legend`, and the color of a value of a raster.
    - Reached on December 27, 2026: legends of all styles of the sample, and the colors for values of four rasters of four servers are the same as in the map images, with each of the three kinds of colors.
 
-Each step is useful without the next one, so the work can stop after any of them. Nothing is released until all of the new libraries are done.
+Each step is useful without the next one, so the work can stop after any of them. All of it was released together, as 0.1.0.
 
 ## Decisions
 

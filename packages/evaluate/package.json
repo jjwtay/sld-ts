@@ -1,6 +1,6 @@
 {
   "name": "@sld-ts/evaluate",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "How a feature is drawn with a map style in Styled Layer Descriptor (SLD), as plain data for any map.",
   "keywords": [
     "geojson",
@@ -43,8 +43,8 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@sld-ts/sld100": "0.0.0",
-    "@sld-ts/sld110": "0.0.0",
+    "@sld-ts/sld100": "0.1.0",
+    "@sld-ts/sld110": "0.1.0",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "engines": {
