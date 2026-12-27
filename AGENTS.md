@@ -37,6 +37,14 @@ This repository houses the `@sld-ts` packages: typed map styles in Styled Layer 
 - **No Fetching and No Map Libraries.**
 - **Fixtures:** Write them. The styles of GeoServer have the GPL, and those of servers have terms of their own.
 
+## Documentation
+
+The site in `docs/` (VitePress) is not online yet: no workflow publishes it. `npm run docs:dev` shows it.
+
+- **The API Reference Is Generated** from the doc comments into `docs/api/`, with a page for each package. An export without one fails `npm run docs:api`. A new package is added to `docs/scripts/api/packages.ts`.
+- **Package Pages Are READMEs:** `docs/packages/*.md` include them. Guides are in `docs/guide/`.
+- **The Page to Try Styles** draws with the sources of the packages: `docs/guide/samples.ts` has the styles, and `docs/guide/draw.ts` the small map. What a reader types ends up in SVG, so escape all of it.
+
 ## Strict Test-Driven Development (TDD) Workflow
 
 Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** cycle: a failing test first, that fails for the right reason, then the least code that makes it pass, then cleaning up. Test behavior through the public API whenever possible. Include type-level assertions (`expectTypeOf`) for generic or complex public types.
@@ -51,6 +59,6 @@ Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** c
 
 ## Definition of Done (Completion Gate)
 
-1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests and build.
+1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests, build and the documentation site.
 2. The `README.md` files are updated to reflect any changes to packages, public APIs, behavior, or examples.
 3. A change that affects a published package has a changeset: run `npm run changeset`.

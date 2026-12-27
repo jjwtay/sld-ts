@@ -21,7 +21,7 @@ if (style !== undefined) {
 }
 ```
 
-The feature is one of GeoJSON, such as those that `@wfs-ts/geojson` gives.
+The feature is one of GeoJSON, such as those that `@gml-ts/geojson` gives.
 
 - **`findStyle`** gives the style with a name, or the default one of a layer.
 - **`drawFeature`** gives lines, polygons, points and texts, with all values worked out: filters, scales, arithmetic and functions. What the style leaves out has the value of the standard.

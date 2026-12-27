@@ -101,6 +101,7 @@ export interface LineGraphicStyle extends GraphicStyle {
   readonly initialGap: number;
 }
 
+/** How an area is filled. */
 export interface FillStyle {
   /** For CSS. It is `#rrggbb`, unless the style has something else than the standard allows. */
   readonly color: string;
@@ -110,6 +111,7 @@ export interface FillStyle {
   readonly graphic?: GraphicStyle;
 }
 
+/** How a line is drawn. */
 export interface StrokeStyle {
   /** For CSS. It is `#rrggbb`, unless the style has something else than the standard allows. */
   readonly color: string;
@@ -125,6 +127,7 @@ export interface StrokeStyle {
   readonly graphic?: LineGraphicStyle;
 }
 
+/** The font of a label. */
 export interface FontStyle {
   /** The first that is there is used. None leaves the choice to the map. */
   readonly families: readonly string[];
@@ -182,6 +185,7 @@ interface Drawn {
   readonly geometry?: DrawnGeometry;
 }
 
+/** A line to draw for a feature. */
 export interface LineDrawing extends Drawn {
   readonly kind: "line";
   readonly stroke: StrokeStyle;
@@ -189,6 +193,7 @@ export interface LineDrawing extends Drawn {
   readonly offset: number;
 }
 
+/** An area to draw for a feature. */
 export interface PolygonDrawing extends Drawn {
   readonly kind: "polygon";
   /** None when it is not filled. */
@@ -200,11 +205,13 @@ export interface PolygonDrawing extends Drawn {
   readonly displacement: Offset;
 }
 
+/** A symbol to draw for a feature. */
 export interface PointDrawing extends Drawn {
   readonly kind: "point";
   readonly graphic: GraphicStyle;
 }
 
+/** A label to draw for a feature. */
 export interface TextDrawing extends Drawn {
   readonly kind: "text";
   readonly text: string;
