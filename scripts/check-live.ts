@@ -1,6 +1,6 @@
 /**
  * Reads styles from public servers, and fails when something in them is not read, is not the same after
- * writing it, or gives other colors for features than the map images of the server have.
+ * writing it, or gives other colors for features or rasters than the map images of the server have.
  *
  * It is not a part of `npm run check`, so that a server being down never blocks a change. Run it with
  * `npm run check:live`, which builds the packages first.
@@ -11,7 +11,8 @@ import { isDeepStrictEqual } from "node:util";
 import { buildSld, parseSld } from "@sld-ts/parser";
 import { saxAdapter } from "@xmlez/adapter-sax";
 
-import { type ColorLayer, compareColors } from "./check-live/colors.ts";
+import { type ColorLayer, type ColorResult, compareColors } from "./check-live/colors.ts";
+import { compareRaster, type RasterLayer } from "./check-live/rasters.ts";
 import { ask } from "./check-live/request.ts";
 
 type Version = "1.0.0" | "1.1.0";
@@ -64,6 +65,34 @@ const COLOR_LAYERS: readonly ColorLayer[] = [
   },
 ];
 
+/** Rasters to compare with their map images: one for each kind of colors. */
+const RASTER_LAYERS: readonly RasterLayer[] = [
+  {
+    server: "https://ows.emodnet-bathymetry.eu/wms",
+    layer: "emodnet:mean",
+    area: [0, 56, 3, 59],
+    band: "Depth",
+  },
+  {
+    server: "https://nowcoast.noaa.gov/geoserver/ows",
+    layer: "geopotential:grav2022",
+    area: [-90.5, 34.5, -90, 35],
+    band: "Band1",
+  },
+  {
+    server: "https://maps.dwd.de/geoserver/dwd/wms",
+    layer: "dwd:BRD_1km_winddaten_80m",
+    area: [9.9, 50.9, 10.1, 51.1],
+    band: "BRD_1km_winddaten_80m",
+  },
+  {
+    server: "https://data.apps.fao.org/map/gsrv/gsrv1/geonetwork/wms",
+    layer: "soiltext_3832",
+    area: [19, 4, 21, 6],
+    band: "GRAY_INDEX",
+  },
+];
+
 /** What is wrong with the style of `layer`. */
 async function problemsOf(layer: Layer): Promise<readonly string[]> {
   const problems: string[] = [];
@@ -87,10 +116,15 @@ async function checkStyle(layer: Layer) {
   return { name: layer.join(" "), problems };
 }
 
-async function checkColors(target: ColorLayer) {
-  const { server, layer } = target;
+/** A comparison of the colors of `target` by `compare`. */
+interface Comparison {
+  readonly target: Pick<ColorLayer, "server" | "layer">;
+  readonly compare: () => Promise<ColorResult>;
+}
+
+async function checkColors({ target: { server, layer }, compare }: Comparison) {
   try {
-    const { compared, colors, problems } = await compareColors(target);
+    const { compared, colors, problems } = await compare();
     // There can be no warnings at the moment, so that nothing is compared.
     return { name: `${server} ${layer}, ${compared} points with ${colors} colors`, problems };
   } catch (error) {
@@ -98,20 +132,26 @@ async function checkColors(target: ColorLayer) {
   }
 }
 
-/** Compares the layers of one server, one after the other. */
-async function checkServer(targets: readonly ColorLayer[]) {
+/** Does the comparisons with one server, one after the other. */
+async function checkServer(comparisons: readonly Comparison[]) {
   const results = [];
-  for (const target of targets) {
-    results.push(await checkColors(target));
+  for (const comparison of comparisons) {
+    results.push(await checkColors(comparison));
   }
   return results;
 }
 
-const servers = [...new Set(COLOR_LAYERS.map(({ server }) => server))];
+const comparisons: readonly Comparison[] = [
+  ...COLOR_LAYERS.map((target) => ({ target, compare: () => compareColors(target) })),
+  ...RASTER_LAYERS.map((target) => ({ target, compare: () => compareRaster(target) })),
+];
+const hostOf = ({ target }: Comparison): string => new URL(target.server).host;
 const results = (
   await Promise.all([
     ...LAYERS.map(async (layer) => [await checkStyle(layer)]),
-    ...servers.map((server) => checkServer(COLOR_LAYERS.filter((each) => each.server === server))),
+    ...[...new Set(comparisons.map(hostOf))].map((host) =>
+      checkServer(comparisons.filter((comparison) => hostOf(comparison) === host)),
+    ),
   ])
 ).flat();
 for (const { name, problems } of results) {

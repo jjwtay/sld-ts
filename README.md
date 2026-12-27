@@ -6,10 +6,11 @@ Typed libraries for map styles in Styled Layer Descriptor (SLD) 1.0.0 and 1.1.0,
 | --------------------------------------- | --------------------------------------------------------------------- |
 | [`@sld-ts/parser`](packages/parser)     | Parses and builds both versions, with what servers add                |
 | [`@sld-ts/evaluate`](packages/evaluate) | How a feature is drawn: rules, colors, sizes and texts, as plain data |
+| [`@sld-ts/legend`](packages/legend)     | The legend of a style, and the colors of rasters, as plain data       |
 | [`@sld-ts/sld100`](packages/sld100)     | Types for SLD 1.0.0                                                   |
 | [`@sld-ts/sld110`](packages/sld110)     | Types for SLD 1.1.0 and SE 1.1.0                                      |
 
-Nothing is published yet. The [plan](PLAN.md) has what comes next: legends.
+Nothing is published yet. The [plan](PLAN.md) has the scope and the decisions.
 
 To turn a style into that of a map library, use [GeoStyler](https://github.com/geostyler/geostyler-sld-parser).
 

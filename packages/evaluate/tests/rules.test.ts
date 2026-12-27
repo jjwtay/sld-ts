@@ -7,6 +7,7 @@ const FILL = "<PolygonSymbolizer><Fill/></PolygonSymbolizer>";
 const rule = (content: string) => `<Rule>${content}${FILL}</Rule>`;
 const pass = (...rules: readonly string[]) =>
   `<FeatureTypeStyle>${rules.join("")}</FeatureTypeStyle>`;
+const inclusionOf = (where: string) => `<VendorOption name="inclusion">${where}</VendorOption>`;
 const passFor = (type: string) =>
   `<FeatureTypeStyle><FeatureTypeName>${type}</FeatureTypeName>${rule("")}</FeatureTypeStyle>`;
 const filter = (content: string) => `<ogc:Filter>${content}</ogc:Filter>`;
@@ -70,6 +71,19 @@ describe.each(VERSIONS)("the rules of a style of version %s", (_, sldOf) => {
   it("can end with the first that fits, an option of GeoServer", () => {
     const style = `<FeatureTypeStyle>${rule("")}${rule("")}<VendorOption name="ruleEvaluation">first</VendorOption></FeatureTypeStyle>`;
     expect(drawn(style).at).toEqual(["0.0"]);
+  });
+
+  it("leave out what is only for the legend, an option of GeoServer", () => {
+    const symbols = ["legendOnly", "mapOnly", "normal"].map(
+      (where) => `<PolygonSymbolizer><Fill/>${inclusionOf(where)}</PolygonSymbolizer>`,
+    );
+    const { drawings } = drawnWith(sldOf(pass(`<Rule>${symbols.join("")}</Rule>`)), featureOf({}));
+    expect(drawings.map(({ options }) => options["inclusion"])).toEqual(["mapOnly", "normal"]);
+    const rules = `<Rule>${FILL}${inclusionOf("legendOnly")}</Rule>${rule("<ElseFilter/>")}`;
+    expect(drawn(pass(rules)).at).toEqual(["0.1"]);
+    expect(
+      drawn(`<FeatureTypeStyle>${rule("")}${inclusionOf("legendOnly")}</FeatureTypeStyle>`).at,
+    ).toEqual([]);
   });
 
   it("can be for a type of feature", () => {

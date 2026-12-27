@@ -1,23 +1,14 @@
 import type { Drawing, DrawOptions, Style, StyledFeature } from "../types.js";
 import { applyingRules } from "./applying-rules.js";
 import { drawingOf } from "./drawing.js";
-import type { Pass } from "./parts.js";
+import { isForType, isIncluded } from "./included.js";
 import { passesOf } from "./passes.js";
 import { Reader } from "./reader.js";
-import type { Scope } from "./scope.js";
-
-/** Whether `pass` is for the features of the type `typeName`. `Feature` is any type. */
-function isForType({ FeatureTypeName }: Pass, typeName: string | undefined): boolean {
-  const [own, wanted] = [FeatureTypeName, typeName].map((name) =>
-    name?.trim().toLowerCase().split(":").at(-1),
-  );
-  return !own || wanted === undefined || own === "feature" || own === wanted;
-}
+import { type Scope, versionOf } from "./scope.js";
 
 /**
  * Works out how a feature is drawn with a style: which rules apply, and with which colors, sizes and
- * texts. Both versions of SLD give the same, but for
- * the place of a label without an anchor.
+ * texts. Both versions of SLD give the same, but for the place of a label without an anchor.
  *
  * @param style - The style, such as the one that {@link findStyle} gives.
  * @param feature - The feature, such as one of GeoJSON.
@@ -40,10 +31,9 @@ export function drawFeature(
   feature: StyledFeature,
   options: DrawOptions = {},
 ): readonly Drawing[] {
-  const version = "FeatureTypeStyle" in style ? "1.0.0" : "1.1.0";
-  const scope: Scope = { feature, options, version };
+  const scope: Scope = { feature, options, version: versionOf(style) };
   return passesOf(style).flatMap((pass, place) => {
-    if (pass === undefined || !isForType(pass, options.typeName)) {
+    if (pass.isForCoverages || !isForType(pass, options.typeName) || !isIncluded(pass, "map")) {
       return [];
     }
     if (pass.Transformation !== undefined) {
@@ -58,7 +48,7 @@ export function drawFeature(
       options.onReport?.({ pass: place, rule, message });
     return applyingRules(pass, scope, report).flatMap(([rule, { Symbolizer }]) => {
       const reader = new Reader(scope, (message) => report(rule, message));
-      return Symbolizer.flatMap(
+      return Symbolizer.filter((symbolizer) => isIncluded(symbolizer, "map")).flatMap(
         (symbolizer) => drawingOf(symbolizer, { pass: place, rule }, reader) ?? [],
       );
     });

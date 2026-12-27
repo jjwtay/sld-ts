@@ -35,6 +35,7 @@ The feature is one of GeoJSON, such as those that `@wfs-ts/geojson` gives.
 - **Colors are for CSS.** One such as `0xff0000` or `#ecc00` is read as the number that it is for GeoServer: `#ff0000` and `#0ecc00`.
 - **Symbols are turned first,** and then moved by their `displacement`. An image without a `size` has its own, or 16 pixels when it has none, as an SVG can.
 - **Images are addresses,** as the style has them. Some are relative, or files of the server that cannot be reached, so the next of the `symbols` can be needed.
+- **What is only for the legend** (`inclusion`, an option of GeoServer) is left out.
 - **`options` has what GeoServer adds** to a symbolizer, such as `autoWrap`, as text.
 
 ## What is not known is not guessed
@@ -59,4 +60,6 @@ Expressions of GeoServer in text, such as `${env('low', 3)}`, are worked out too
 
 When comparing, numbers are compared as numbers, two texts are equal only when they are the same, and nothing is equal to a property without a value.
 
-Not looked at: rasters, the filters of a layer (`LayerFeatureConstraints`), and the options of GeoServer for a whole pass but `ruleEvaluation`.
+`drawRules` gives what each rule draws without a feature, also for rasters. It is what [`@sld-ts/legend`](../legend) is made of.
+
+Not looked at by `drawFeature`: rasters, the filters of a layer (`LayerFeatureConstraints`), and the options of GeoServer for a whole pass but `ruleEvaluation`.

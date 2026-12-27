@@ -8,6 +8,7 @@ This repository houses the `@sld-ts` packages: typed map styles in Styled Layer 
 - **`@sld-ts/sld110`** (`packages/sld110`): types for SLD 1.1.0 and SE 1.1.0. Generated, types only.
 - **`@sld-ts/parser`** (`packages/parser`): parses and builds both. Generated core, hand-written API.
 - **`@sld-ts/evaluate`** (`packages/evaluate`): how a feature is drawn, as plain data. Hand-written. `parts.ts` has what both versions have in common.
+- **`@sld-ts/legend`** (`packages/legend`): legends and the colors of rasters, on top of `drawRules` of `evaluate`. Hand-written.
 
 ## Tech Stack & Tooling
 
@@ -32,7 +33,7 @@ This repository houses the `@sld-ts` packages: typed map styles in Styled Layer 
 - **Expressions Are Text:** GeoServer has `${…}` where the standard has numbers. Do not make such a value a number in the types.
 - **No GML in the Schemas:** Geometries stay XML nodes, since the parser of 1.1.0 is six times as large with them.
 - **Never Guess:** What cannot be worked out is an `Unknown`, which goes through a calculation until it matters, and is then reported.
-- **Check With Real Styles:** `npm run check:live` reads styles of public servers, and compares the colors of features with those in map images. Run it after each change to `evaluate`. A map shows one time of a layer, and WFS all of them. It is not a part of `npm run check`.
+- **Check With Real Styles:** `npm run check:live` reads styles of public servers, and compares the colors of features and rasters with those in map images. Run it after each change to `evaluate` or `legend`. A map shows one time of a layer, and WFS all of them. It is not a part of `npm run check`.
 - **No Fetching and No Map Libraries.**
 - **Fixtures:** Write them. The styles of GeoServer have the GPL, and those of servers have terms of their own.
 

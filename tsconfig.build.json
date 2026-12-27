@@ -12,6 +12,9 @@
     },
     {
       "path": "packages/evaluate/tsconfig.build.json"
+    },
+    {
+      "path": "packages/legend/tsconfig.build.json"
     }
   ]
 }

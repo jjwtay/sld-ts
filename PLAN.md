@@ -78,7 +78,8 @@ The npm scope is `@sld-ts`.
    - Filters and arithmetic first, then the functions that the sample has. One that is not known is reported, and never guessed.
    - Done when the features of a layer of a server get the same colors as in its map image.
    - Reached on December 27, 2026: features of three layers of two servers have the same colors as in the map images, among them 11 colors of the warnings of Germany, whose style has 63 rules. All styles of the sample are worked out; what is reported is a `Transformation`, a stroke that is filled with a symbol, and the function `language` without a value for it.
-3. **Legends, 0.3.0:** `legend`, and the color of a value of a raster.
+3. **Legends, 0.3.0 (done):** `legend`, and the color of a value of a raster.
+   - Reached on December 27, 2026: legends of all styles of the sample, and the colors for values of four rasters of four servers are the same as in the map images, with each of the three kinds of colors.
 
 Each step is useful without the next one, so the work can stop after any of them. Nothing is released until all of the new libraries are done.
 
@@ -92,3 +93,4 @@ Settled on December 27, 2026:
 - **Fixtures are written by hand.** The code and tests of GeoServer have the GPL, its documentation has another license, and the styles of servers have terms of their own.
 - **Both names of the escape character are in both versions,** and functions are in `Geometry`, as GeoServer has them.
 - **An unknown filter draws nothing,** and neither do the rules for the rest. Spatial filters are such ones, since no style of the sample has any.
+- **An interval of a raster has the color of its upper end,** as the code and the map images of GeoServer have it. Its documentation says the lower one.

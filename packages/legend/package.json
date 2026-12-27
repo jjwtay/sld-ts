@@ -1,0 +1,51 @@
+{
+  "name": "@sld-ts/legend",
+  "version": "0.0.0",
+  "description": "The legend of a map style in Styled Layer Descriptor (SLD), and the colors of rasters, as plain data for any map.",
+  "keywords": [
+    "geoserver",
+    "legend",
+    "map",
+    "ogc",
+    "raster",
+    "sld",
+    "styled-layer-descriptor",
+    "typescript"
+  ],
+  "bugs": "https://github.com/jjwtay/sld-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/sld-ts.git",
+    "directory": "packages/legend"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@sld-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@sld-ts/evaluate": "0.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

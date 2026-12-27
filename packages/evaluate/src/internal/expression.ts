@@ -11,6 +11,9 @@ import { isKnown, numberOf, textOf, type Value } from "./value.js";
 
 /** The property `name` of the feature, with or without the prefix that a style can have. */
 function propertyOf(name: string, { feature }: Scope): Value {
+  if (feature === undefined) {
+    return new Unknown(`the property "${name}" depends on the feature`);
+  }
   const properties = feature.properties ?? {};
   const local = name.slice(name.lastIndexOf(":") + 1);
   const key = [name, local].find((each) => Object.hasOwn(properties, each));

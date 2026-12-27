@@ -109,15 +109,44 @@ export interface TextSymbolizer extends AnySymbolizer {
   readonly Priority?: Parameter;
 }
 
+/** The color map of 1.0.0, whose texts can have expressions of GeoServer. */
+export interface ColorMap100 {
+  readonly type?: string;
+  readonly ColorMapEntry?: readonly {
+    readonly color: string;
+    readonly opacity?: string;
+    readonly quantity?: string;
+    readonly label?: string;
+  }[];
+}
+
+export interface RasterSymbolizer extends AnySymbolizer {
+  readonly kind: "RasterSymbolizer";
+  readonly Opacity?: Parameter;
+  readonly ColorMap?: ColorMap100 | sld110.ColorMapType;
+  readonly ContrastEnhancement?: {
+    readonly Normalize?: object;
+    readonly Histogram?: object;
+    readonly GammaValue?: number;
+  };
+}
+
 export type Symbolizer =
   | LineSymbolizer
   | PolygonSymbolizer
   | PointSymbolizer
   | TextSymbolizer
-  | { readonly kind: "RasterSymbolizer" };
+  | RasterSymbolizer;
 
 export interface Rule {
   readonly kind: "Rule";
+  readonly Name?: string;
+  /** Of 1.0.0. Those of 1.1.0 are in `Description`. */
+  readonly Title?: string;
+  readonly Abstract?: string;
+  readonly Description?: sld110.DescriptionType;
+  readonly LegendGraphic?: { readonly Graphic: Graphic };
+  readonly VendorOption?: readonly NamedParameter[];
   readonly Filter?: Filter;
   readonly ElseFilter?: object;
   readonly MinScaleDenominator?: number;
@@ -125,10 +154,11 @@ export interface Rule {
   readonly Symbolizer: readonly Symbolizer[];
 }
 
-/** A `FeatureTypeStyle`. */
+/** A `FeatureTypeStyle`, or a `CoverageStyle`, which is for rasters only. */
 export interface Pass {
   readonly FeatureTypeName?: string;
   readonly Transformation?: { readonly Function: { readonly name: string } };
   readonly VendorOption?: readonly NamedParameter[];
+  readonly isForCoverages: boolean;
   readonly rules: readonly (Rule | { readonly kind: "OnlineResource"; readonly href?: string })[];
 }

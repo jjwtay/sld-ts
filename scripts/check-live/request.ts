@@ -22,9 +22,17 @@ export async function ask(
   server: string,
   parameters: Readonly<Record<string, string>>,
 ): Promise<Buffer> {
-  const response = await fetch(`${server}?${new URLSearchParams(parameters)}`, {
-    headers: { "user-agent": "sld-check" },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+  const request = () =>
+    fetch(`${server}?${new URLSearchParams(parameters)}`, {
+      headers: { "user-agent": "sld-check" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  // Some servers close a connection at times, which is a `TypeError`. An answer is never asked for again.
+  const response = await request().catch((error: unknown) => {
+    if (error instanceof TypeError) {
+      return request();
+    }
+    throw error;
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);

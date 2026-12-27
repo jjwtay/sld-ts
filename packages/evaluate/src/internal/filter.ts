@@ -127,7 +127,7 @@ const EMPTY = new Unknown("a filter is empty, so what it had was not read");
 export function fitsFilter(filter: Filter, scope: Scope): Result {
   const ids = "_Id" in filter ? filter._Id : "FeatureId" in filter ? filter.FeatureId : undefined;
   if (ids !== undefined && ids.length > 0) {
-    const id = String(scope.feature.id ?? "");
+    const id = String(scope.feature?.id ?? "");
     return ids.some((each) => ("fid" in each ? each.fid : "id" in each ? each.id : "") === id);
   }
   const condition = filter.comparisonOps ?? filter.spatialOps ?? filter.logicOps;

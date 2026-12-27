@@ -1,14 +1,9 @@
 import { valueOf } from "./expression.js";
 import { fitsFilter } from "./filter.js";
+import { isAtScale, isIncluded } from "./included.js";
 import type { Pass, Rule } from "./parts.js";
 import type { Scope } from "./scope.js";
 import { isUnknown } from "./unknown.js";
-
-/** Whether `rule` is for `scale`, of which the highest is not a part. */
-function isAtScale(rule: Rule, scale: number | undefined): boolean {
-  const { MinScaleDenominator: min = 0, MaxScaleDenominator: max = Infinity } = rule;
-  return scale === undefined || (scale >= min && scale < max);
-}
 
 /**
  * The rules of `pass` that apply to the feature in `scope`, with their place in it. When it is not known
@@ -28,7 +23,7 @@ export function applyingRules(
     if (rule.kind === "OnlineResource") {
       onReport(place, `the rules are in another document: ${rule.href}`);
       isDecided = true;
-    } else if (isAtScale(rule, scope.options.scale)) {
+    } else if (isAtScale(rule, scope.options.scale) && isIncluded(rule, "map")) {
       if (rule.ElseFilter !== undefined) {
         forRest.push([place, rule]);
         continue;

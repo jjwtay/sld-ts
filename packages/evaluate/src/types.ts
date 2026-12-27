@@ -220,3 +220,94 @@ export interface TextDrawing extends Drawn {
 
 /** What is drawn for a feature by one symbolizer. `kind` tells what it is. */
 export type Drawing = LineDrawing | PolygonDrawing | PointDrawing | TextDrawing;
+
+/** The color for a value of a raster. */
+export interface RasterColor {
+  /** As `#rrggbb`. */
+  readonly color: string;
+  /** From 0 to 1. */
+  readonly opacity: number;
+  /** For a legend, when the style has one. */
+  readonly label?: string;
+}
+
+/** The color for one value. */
+export interface ValueColor extends RasterColor {
+  readonly value: number;
+}
+
+/** The color for the values between two others. */
+export interface IntervalColor extends RasterColor {
+  /** None when it is for all values below `to`. */
+  readonly from?: number;
+  /** None when it is for all values above `from`. */
+  readonly to?: number;
+}
+
+/** Colors that go from one into the next. Below the first and above the last, they stay the same. */
+export interface RampColors {
+  readonly kind: "ramp";
+  readonly curve: "linear" | "cosine";
+  /** From the lowest value to the highest. The color jumps at a value that is there twice. */
+  readonly entries: readonly ValueColor[];
+}
+
+/** Colors for intervals. A value that is in none of them has no color. */
+export interface IntervalColors {
+  readonly kind: "intervals";
+  /** Whether a value between two intervals is in the one above it, or in the one below it. */
+  readonly boundary: "above" | "below";
+  /** From the lowest value to the highest. */
+  readonly entries: readonly IntervalColor[];
+}
+
+/** Colors for single values. All others have no color. */
+export interface SingleColors {
+  readonly kind: "values";
+  /** From the lowest value to the highest. */
+  readonly entries: readonly ValueColor[];
+}
+
+/** The colors for the values of a raster. `kind` tells how they are used. */
+export type RasterColors = RampColors | IntervalColors | SingleColors;
+
+/** How a raster is drawn. */
+export interface RasterDrawing {
+  readonly kind: "raster";
+  /** Of the whole image, on top of that of its colors. */
+  readonly opacity: number;
+  /** None when the raster has colors of its own, or when those of the style cannot be worked out. */
+  readonly colors?: RasterColors;
+}
+
+/** A rule of a style, with what it draws. */
+export interface DrawnRule {
+  /** The place of the `FeatureTypeStyle` or `CoverageStyle` in the style, from 0. */
+  readonly pass: number;
+  /** The place of the rule in it, from 0. */
+  readonly rule: number;
+  readonly name?: string;
+  /** For people, such as in a legend. */
+  readonly title?: string;
+  readonly abstract?: string;
+  /** The lowest denominator of the scale at which it applies. */
+  readonly minScale?: number;
+  /** The denominator of the scale from which on it does not apply. */
+  readonly maxScale?: number;
+  /** Whether it is for the features that the other rules of its pass do not apply to. */
+  readonly isForRest: boolean;
+  /** The symbol that a legend is to have instead of what is drawn. */
+  readonly graphic?: GraphicStyle;
+  /** What it draws, but for labels. */
+  readonly drawings: readonly (Exclude<Drawing, TextDrawing> | RasterDrawing)[];
+}
+
+/** What the drawings of rules depend on besides the style. */
+export interface RuleOptions extends DrawOptions {
+  /**
+   * An example of a feature, for styles that take a color or a size from its properties.
+   *
+   * @defaultValue None: such values are those of the standard, and are reported.
+   */
+  readonly example?: StyledFeature;
+}
