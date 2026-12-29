@@ -8,12 +8,21 @@ import { nav, sidebar } from "./navigation.ts";
 /** The site is served from `https://<owner>.github.io/sld-ts/`; set DOCS_BASE to serve it elsewhere. */
 const base = process.env["DOCS_BASE"] ?? "/sld-ts/";
 
+/** The published site. Link previews need the absolute URL of their image. */
+const SITE = "https://jjwtay.github.io/sld-ts/";
+
 export default defineConfig({
   title: "sld-ts",
   titleTemplate: ":title · sld-ts",
   description:
     "Map styles in Styled Layer Descriptor (SLD) for TypeScript: parsing, how a feature is drawn, and legends.",
   base,
+  head: [
+    // `base` is not added to the links in `head`.
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }],
+    ["meta", { property: "og:image", content: `${SITE}social.png` }],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+  ],
   cleanUrls: true,
   // The guide runs the sources of the packages, so it needs no build.
   vite: {
@@ -43,6 +52,9 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    // Switched by the theme of the site itself, not that of the system.
+    logo: { light: "/logo-wordmark.svg", dark: "/logo-wordmark-dark.svg", alt: "sld-ts" },
+    siteTitle: false,
     nav,
     sidebar,
     outline: { level: [2, 3] },

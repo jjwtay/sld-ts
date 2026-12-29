@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="sld-ts">
+  <title>sld-ts</title>
+  <path fill="#3B82F6" d="M32 5L60 19L32 33L4 19Z"/>
+  <path fill="#0F766E" d="M4 32L14.5 26.75L32 35.5L49.5 26.75L60 32L32 46Z"/>
+  <path fill="#14B8A6" d="M14.5 26.75L18.7 28.85L18.7 39.35L14.5 37.25ZM22 30.5L26.2 32.6L26.2 43.1L22 41ZM29.5 34.25L32 35.5L33.7 34.65L33.7 45.15L32 46L29.5 44.75ZM37 33L41.2 30.9L41.2 41.4L37 43.5ZM44.5 29.25L48.7 27.15L48.7 37.65L44.5 39.75Z"/>
+  <path fill="#F59E0B" d="M4 45L14.5 39.75L32 48.5L49.5 39.75L60 45L32 59Z"/>
+  <g fill="#fff">
+    <circle cx="13.5" cy="44.5" r="2.2"/>
+    <circle cx="22.75" cy="49.13" r="2.2"/>
+    <circle cx="32" cy="53.75" r="2.2"/>
+    <circle cx="41.25" cy="49.13" r="2.2"/>
+    <circle cx="50.5" cy="44.5" r="2.2"/>
+  </g>
+</svg>

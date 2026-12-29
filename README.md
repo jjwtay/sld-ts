@@ -1,4 +1,7 @@
-# sld-ts
+<h1 align="center">
+  <!-- One image with its own background: a <picture> follows the color scheme of the system, which can differ from the theme of GitHub. -->
+  <img src="docs/public/logo-banner.svg" alt="sld-ts" height="120">
+</h1>
 
 Typed libraries for map styles in Styled Layer Descriptor (SLD) 1.0.0 and 1.1.0, with Symbology Encoding (SE) 1.1.0: parsing, building, and what a style says about a feature. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts) and [wfs-ts](https://github.com/jjwtay/wfs-ts).
 

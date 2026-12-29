@@ -5,6 +5,9 @@ hero:
   name: sld-ts
   text: Map styles for TypeScript
   tagline: Read styles in SLD 1.0.0 and 1.1.0, find out how a feature is drawn with them, and make their legends.
+  image:
+    src: /logo.svg
+    alt: The logo of sld-ts, three stacked map layers, each in another style
   actions:
     - theme: brand
       text: Get started
