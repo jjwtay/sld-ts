@@ -1,6 +1,6 @@
 {
   "name": "@sld-ts/parser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Parses and builds map styles in Styled Layer Descriptor (SLD) 1.0.0 and 1.1.0.",
   "keywords": [
     "geoserver",
@@ -42,8 +42,8 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@sld-ts/sld100": "0.1.0",
-    "@sld-ts/sld110": "0.1.0",
+    "@sld-ts/sld100": "0.1.1",
+    "@sld-ts/sld110": "0.1.1",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "engines": {

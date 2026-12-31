@@ -1,6 +1,6 @@
 {
   "name": "@sld-ts/legend",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The legend of a map style in Styled Layer Descriptor (SLD), and the colors of rasters, as plain data for any map.",
   "keywords": [
     "geoserver",
@@ -43,7 +43,7 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@sld-ts/evaluate": "0.1.0"
+    "@sld-ts/evaluate": "0.1.1"
   },
   "engines": {
     "node": ">=20"

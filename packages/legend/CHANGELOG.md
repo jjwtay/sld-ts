@@ -1,5 +1,11 @@
 # @sld-ts/legend
 
+## 0.1.1
+
+### Patch Changes
+
+- @sld-ts/evaluate@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
