@@ -49,3 +49,5 @@ It is left out, `onReport` is told, and the rest is read. **Use `onReport`:** a 
 | Something else than SLD 1.0.0 or 1.1.0, or without namespace | Nothing: it throws a `NotSldError` |
 
 With `errors: "throw"`, a value that does not fit throws instead. An element that the types do not have is reported in both cases.
+
+The `path` counts the elements with the same name, from 0: `Rule[0]/LineSymbolizer[1]` is the second `LineSymbolizer` of the first rule, whatever is between them.
