@@ -1,6 +1,6 @@
 {
   "name": "@sld-ts/sld110",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript types for map styles in SLD 1.1.0 and SE 1.1.0, with what map servers add.",
   "keywords": [
     "geoserver",

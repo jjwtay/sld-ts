@@ -1,5 +1,12 @@
 # @sld-ts/evaluate
 
+## 0.1.1
+
+### Patch Changes
+
+- @sld-ts/sld100@0.1.1
+  - @sld-ts/sld110@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
