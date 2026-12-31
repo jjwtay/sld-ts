@@ -211,6 +211,19 @@ describe("what does not fit", () => {
     expect(paths).toEqual([expect.stringMatching(/PolygonSymbolizer.*\/Glow$/)]);
     expect(() => parseSld(xml, adapter)).not.toThrow();
   });
+
+  it.each([
+    ["1.0.0", sld100],
+    ["1.1.0", sld110],
+  ])("is reported with a path that counts the symbolizers of one kind, in %s", (_, sld) => {
+    const paths: string[] = [];
+    const symbolizers =
+      "<PolygonSymbolizer/><LineSymbolizer/><LineSymbolizer><Glow/></LineSymbolizer>";
+    parseSld(sld(`<Rule>${symbolizers}</Rule>`), adapter, {
+      onReport: ({ path }) => paths.push(path),
+    });
+    expect(paths).toEqual([expect.stringMatching(/\/Rule\[0\]\/LineSymbolizer\[1\]\/Glow$/)]);
+  });
 });
 
 describe("a document of SE alone", () => {
